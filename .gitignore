@@ -1,0 +1,6 @@
+__pycache__/
+llama.cpp/
+models/
+results/*.log
+.venv/
+ollama/

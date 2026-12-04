@@ -1,0 +1,31 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+
+gpu: 0
+repeats: 3
+models:
+  q4: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  q8: models/Qwen_Qwen3.5-9B-Q8_0.gguf
+
+server:
+  binary: ./llama.cpp/build/bin/llama-server
+  port: 18087
+  threads: 8
+
+ollama:
+  binary: ./ollama/bin/ollama
+  port: 18088
+
+tokens:
+  short_input: 100
+  long_input: 3072
+  short_output: 128
+  long_output: 512
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false
